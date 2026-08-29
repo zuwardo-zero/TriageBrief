@@ -1,8 +1,8 @@
-# 🩺 Doc — the house call for your computer
+# 🩺 Your computer doctor
 
-A friendly troubleshooter for Linux and Windows. Run it, tell it what's wrong,
-get plain-English answers, a health score, and a short list of things to try —
-in order.
+A friendly troubleshooter for Linux and Windows that can be useful for people that are not deeply technical. 
+Run it, tell it what's wrong, get plain-English answers, a health score, and a short list of 
+things to try in order.
 
 Two twin scripts, zero dependencies, fully offline:
 
@@ -21,7 +21,7 @@ Two twin scripts, zero dependencies, fully offline:
 
 ## The idea
 
-Most "troubleshooting scripts" are a dump of 100 commands and a wall of raw
+Most troubleshooting scripts are a dump of 100 commands and a wall of raw
 output. Doc is a **triage assistant** instead:
 
 - **Symptom-first.** Tell it what's wrong — slow, network, disk, boot, or
@@ -60,7 +60,7 @@ PS> .\doc.ps1 network         # network trouble
 PS> .\doc.ps1 full -Report    # everything + shareable report
 ```
 
-Tip: run from an elevated prompt (sudo / admin) for the full picture —
+Tip: run from an elevated prompt (sudo / admin) for the full picture 
 S.M.A.R.T., full journals, Security event log, Defender status. Doc degrades
 gracefully and tells you what it couldn't see.
 
@@ -68,12 +68,12 @@ gracefully and tells you what it couldn't see.
 
 | Command | What it does |
 |---|---|
-| *(no args)* | Interactive menu — "what's bothering the machine today?" |
+| *(no args)* | Interactive menu "what's bothering the machine today?" |
 | `slow` | It's slow — load, memory, iowait, zombies |
 | `network` | DNS, latency, interface errors, firewall |
 | `disk` | Space, inodes, S.M.A.R.T., I/O errors, TRIM |
 | `boot` | Failed units, boot time, pending updates |
-| `mystery` | "No idea what's wrong" — everything, plus logs |
+| `mystery` | "No idea what's wrong" everything, plus logs |
 | `full` | Full checkup |
 | `snapshot [name]` | Save a known-good baseline |
 | `diff [name]` | What changed since the baseline? |
@@ -111,28 +111,28 @@ What changed:
 ```
 
 Packages, running and enabled services, disks, network addresses, listening
-ports, user accounts — if something changed, Doc names it.
+ports, user accounts if something changed, Doc names it.
 
 ## Privacy
 
 Reports are redacted by default: hostnames, IP addresses, MAC addresses,
-usernames and home paths are masked. The on-screen output is not redacted —
+usernames and home paths are masked. The on-screen output is not redacted 
 it's your own screen.
 
 ## What Doc checks
 
-- **Dumb stuff first** — disk space, default route & gateway latency, clock
+- **Dumb stuff first** disk space, default route & gateway latency, clock
   sync, pending reboot, OOM / memory-exhaustion events
-- **Performance** — CPU load, memory & swap/pagefile, top consumers, iowait
+- **Performance** CPU load, memory & swap/pagefile, top consumers, iowait
   (Linux), zombies (Linux), startup programs (Windows)
-- **Disk** — inodes (Linux), S.M.A.R.T., kernel/driver I/O errors, TRIM timer
+- **Disk** inodes (Linux), S.M.A.R.T., kernel/driver I/O errors, TRIM timer
   (Linux), physical disk health (Windows)
-- **Network** — DNS resolution, interface error counters, firewall status
-- **Boot & services** — failed systemd units / dead auto-start services, boot
+- **Network** DNS resolution, interface error counters, firewall status
+- **Boot & services** failed systemd units / dead auto-start services, boot
   duration, pending updates
-- **Logs** — error bursts this boot (journald) or last 3 days (Event Log),
+- **Logs** error bursts this boot (journald) or last 3 days (Event Log),
   loudest offenders deduplicated
-- **Security (light)** — failed SSH attempts (Linux), Defender status & failed
+- **Security (light)** failed SSH attempts (Linux), Defender status & failed
   logons (Windows), firewall state
 
 ## Notes & limitations
@@ -143,10 +143,3 @@ it's your own screen.
   PowerShell 7. On legacy consoles that can't render emoji, use `-Ascii`.
 - Doc diagnoses; it doesn't spy. Nothing leaves the machine, and nothing is
   changed without an explicit prompt.
-
-## Ideas for later (v1.1+)
-
-- `watch` mode — re-run a lightweight tier every N minutes and log trends
-- Config file for thresholds (disk %, swap %, logon-flood size)
-- Plugin-style custom checks per machine
-- A `doctor` mode: runs the fix suggestions' *dry-run* variants
