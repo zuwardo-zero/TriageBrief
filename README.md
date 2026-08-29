@@ -24,19 +24,19 @@ Two twin scripts, zero dependencies, fully offline:
 Most troubleshooting scripts are a dump of 100 commands and a wall of raw
 output. Doc is a **triage assistant** instead:
 
-- **Symptom-first.** Tell it what's wrong — slow, network, disk, boot, or
-  *"no idea"* — and it runs only the relevant workup. `full` sweeps everything.
+- **Symptom-first.** Tell it what's wrong, slow, network, disk, boot, or
+  *"no idea"* and it runs only the relevant workup. `full` sweeps everything.
 - **The dumb stuff first.** Every run starts with the "are you sure it's
   plugged in?" pass: disk full, no route to the gateway, clock drift, pending
   reboot, memory exhaustion. That's 80% of tickets.
 - **Plain-English verdicts.** Every check answers with ✅ / ⚠️ / ❌ and one
-  sentence of interpretation — then a **health score out of 100** and the
+  sentence of interpretation then a **health score out of 100** and the
   **top 3 things to try**, ranked by severity, each with a copy-paste command.
 - **"What changed?" mode.** 90% of troubleshooting is *"it worked yesterday."*
   `snapshot` saves a known-good baseline; `diff` tells you exactly what changed
   since (packages, services, disks, network, ports, users).
 - **A shareable report.** `--report` writes a markdown file with hostnames,
-  IPs, MAC addresses and usernames **redacted** — safe to paste into a forum,
+  IPs, MAC addresses and usernames **redacted** safe to paste into a forum,
   helpdesk ticket, or an AI chat.
 - **It remembers.** Every run is logged; the next run tells you whether you're
   better or worse than last time. Fix something, re-run, watch the score climb.
@@ -83,7 +83,7 @@ gracefully and tells you what it couldn't see.
 
 | Flag | What it does |
 |---|---|
-| `--fix` / `-Fix` | Offer to run the **safe** fixes — Doc asks before each one |
+| `--fix` / `-Fix` | Offer to run the **safe** fixes, Doc asks before each one |
 | `--report [PATH]` / `-Report` | Write a redacted markdown report |
 | `--yes` / `-Yes` | Assume yes on prompts (for scripting) |
 | `--ascii` / `-Ascii` | No emoji, no color (logging, dumb terminals) |
