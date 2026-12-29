@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bash syntax
+        run: bash -n triage.sh tests/test.sh
+
+      - name: ShellCheck
+        run: |
+          if command -v shellcheck >/dev/null 2>&1
+          then
+            shellcheck -S warning triage.sh
+          fi
+
+      - name: Bash tests
+        run: bash tests/test.sh
+
+      - name: PowerShell tests
+        run: pwsh -NoProfile -File tests/test.ps1
